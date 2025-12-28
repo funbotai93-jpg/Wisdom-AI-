@@ -1,0 +1,162 @@
+ai-copywriter/
+│── index.html
+│── style.css
+│── script.js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AuraAI – Write Copy That Converts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>AuraAI</h1>
+  <p>AI-powered copywriting for emails, ads & landing pages</p>
+  <button onclick="scrollToTool()">Start Writing</button>
+</header>
+
+<section class="features">
+  <h2>What You Can Create</h2>
+  <div class="grid">
+    <div>📧 Email Copy</div>
+    <div>🛒 Sales Pages</div>
+    <div>📱 Social Ads</div>
+    <div>🧲 Lead Magnets</div>
+    <div>📰 Headlines</div>
+    <div>✍️ Product Descriptions</div>
+  </div>
+</section>
+
+<section class="tool" id="tool">
+  <h2>AI Copy Generator</h2>
+
+  <label>Choose Copy Type</label>
+  <select id="type">
+    <option>Email</option>
+    <option>Sales Page</option>
+    <option>Facebook Ad</option>
+    <option>Landing Page</option>
+    <option>Product Description</option>
+  </select>
+
+  <label>Describe Your Product / Offer</label>
+  <textarea id="prompt" placeholder="Example: Fitness coaching for busy professionals"></textarea>
+
+  <button onclick="generateCopy()">Generate Copy</button>
+
+  <div id="output"></div>
+</section>
+
+<footer>
+  <p>© 2025 AuraAI • Built for Copywriters</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0f0f14;
+  color: #fff;
+}
+
+header {
+  padding: 80px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #6a5af9, #a855f7);
+}
+
+header h1 {
+  font-size: 48px;
+}
+
+header button {
+  margin-top: 20px;
+  padding: 14px 28px;
+  font-size: 16px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.features {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.grid div {
+  background: #1c1c28;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.tool {
+  padding: 60px 20px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.tool textarea, .tool select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.tool button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #6a5af9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#output {
+  margin-top: 20px;
+  background: #1c1c28;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+}
+function scrollToTool() {
+  document.getElementById("tool").scrollIntoView({ behavior: "smooth" });
+}
+
+function generateCopy() {
+  const type = document.getElementById("type").value;
+  const prompt = document.getElementById("prompt").value;
+
+  if (!prompt) {
+    alert("Please describe your product or offer.");
+    return;
+  }
+
+  document.getElementById("output").innerHTML = `
+    <h3>${type} Copy</h3>
+    <p><strong>Headline:</strong> Transform Your Results with This Powerful Solution</p>
+    <p><strong>Body:</strong> ${prompt} — designed to attract attention, build trust, and drive action.</p>
+    <p><strong>CTA:</strong> Get Started Today</p>
+  `;
+}
